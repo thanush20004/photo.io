@@ -2,6 +2,8 @@ import { useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import { X, Upload, Image as ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
 
 interface PhotoUploadProps {
@@ -12,6 +14,7 @@ interface PhotoUploadProps {
 const PhotoUpload = ({ onClose, onUpload }: PhotoUploadProps) => {
   const [isDragging, setIsDragging] = useState(false);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+  const [uploaderName, setUploaderName] = useState("");
 
   const handleDragOver = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -159,6 +162,26 @@ const PhotoUpload = ({ onClose, onUpload }: PhotoUploadProps) => {
                 </div>
               ))}
             </div>
+          </motion.div>
+        )}
+
+        {selectedFiles.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-6"
+          >
+            <Label htmlFor="uploader-name" className="text-sm font-medium">
+              Your Name
+            </Label>
+            <Input
+              id="uploader-name"
+              type="text"
+              placeholder="Enter your name"
+              value={uploaderName}
+              onChange={(e) => setUploaderName(e.target.value)}
+              className="mt-2"
+            />
           </motion.div>
         )}
 
